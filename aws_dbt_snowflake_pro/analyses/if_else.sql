@@ -1,0 +1,9 @@
+--{% set night_booked =1 %}
+{% set flag = 1 %}
+
+select * from {{ ref('bookings') }}
+{% if flag == 1 %}
+    where NIGHTS_BOOKED > 1
+{%else%}
+    where NIGHTS_BOOKED = 1
+{%endif%}
